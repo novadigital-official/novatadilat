@@ -38,17 +38,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const districtText = projectDistrict ? projectDistrict.options[projectDistrict.selectedIndex].text : 'Muratpaşa / Lara';
             const priceText = totalEstimateVal ? totalEstimateVal.textContent : '₺550.000';
 
-            // Google Ads / Meta Ads Conversion Trigger
-            window.dataLayer.push({
-                event: 'generate_lead',
+            // GA4 / Google Ads lead event
+            const estimatedValue = parseInt(priceText.replace(/\D/g, ''), 10) || 550000;
+            gtag('event', 'generate_lead', {
                 conversion_type: 'whatsapp_discovery',
                 lead_category: 'Tadilat Keşif',
                 project_type: typeText,
-                estimated_value: priceText,
+                value: estimatedValue,
                 currency: 'TRY'
             });
             if (typeof fbq === 'function') {
-                fbq('track', 'Lead', { content_name: 'Tadilat Keşif', value: 550000, currency: 'TRY' });
+                fbq('track', 'Lead', { content_name: 'Tadilat Keşif', value: estimatedValue, currency: 'TRY' });
             }
 
             const message = `Merhaba, AntalyadaTadilat.com.tr üzerinden ulaştım.%0A%0A*ÜCRETSİZ YERİNDE KEŞİF TALEBİ:*%0A• Proje: ${encodeURIComponent(typeText)}%0A• Alan: ${encodeURIComponent(areaText)}%0A• Kapsam: ${encodeURIComponent(scopeText)}%0A• İlçe / Bölge: ${encodeURIComponent(districtText)}%0A• Tahmini Bütçe Aralığı: ${encodeURIComponent(priceText)}%0A%0AMimarınızın keşif için iletişime geçmesini rica ederim.`;
@@ -57,18 +57,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Phone Click Conversion Tracking
-    document.querySelectorAll('a[href^="tel:"]').forEach(link => {
-        link.addEventListener('click', function() {
-            window.dataLayer.push({
-                event: 'contact_phone_click',
-                phone_number: '05070871789',
-                lead_category: 'Tadilat Telefon'
-            });
-            if (typeof fbq === 'function') {
-                fbq('track', 'Contact', { content_name: 'Phone Call' });
-            }
+    // Phone and WhatsApp link click tracking (event delegation covers all links on the page)
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest && event.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+        if (!link) return;
+
+        const isPhone = link.getAttribute('href').startsWith('tel:');
+        gtag('event', isPhone ? 'contact_phone_click' : 'contact_whatsapp_click', {
+            lead_category: isPhone ? 'Tadilat Telefon' : 'Tadilat WhatsApp',
+            page_path: window.location.pathname,
+            transport_type: 'beacon'
         });
+        if (typeof fbq === 'function') {
+            fbq('track', 'Contact', { content_name: isPhone ? 'Phone Call' : 'WhatsApp' });
+        }
     });
 
     calculateEstimate();
