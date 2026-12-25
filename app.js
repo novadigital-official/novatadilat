@@ -1,16 +1,16 @@
 // ══════════════════════════════════════════════════════════════
 // NOVA TADİLAT & RENOVASYON PROJE YÖNETİMİ (2026)
-// Dynamic Discovery Calculator + Interactive UI + Conversion Tracking
+// Interactive Tactile Bento Calculator + UI + Conversion Tracking
 // ══════════════════════════════════════════════════════════════
 
 window.dataLayer = window.dataLayer || [];
-function gtag(){ window.dataLayer.push(arguments); }
+function gtag() { window.dataLayer.push(arguments); }
 
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Sticky header subtle elevation
     const header = document.getElementById('siteHeader');
     if (header) {
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 16);
+        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 14);
         window.addEventListener('scroll', onScroll, { passive: true });
         onScroll();
     }
@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const legalTexts = {
         gizlilik: {
             title: 'Gizlilik Politikası',
-            body: 'Antalya\'da Tadilat (NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ), iletişim ve keşif talepleriniz kapsamında paylaştığınız bilgileri yalnızca ücretsiz keşif planlaması ve fiyat teklifi sunmak amacıyla kullanır; üçüncü taraflarla izniniz olmadan paylaşmaz.'
+            body: 'Nova Tadilat Antalya (NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ), iletişim ve keşif talepleriniz kapsamında paylaştığınız bilgileri yalnızca ücretsiz yerinde keşif planlaması ve fiyat teklifi sunmak amacıyla kullanır; üçüncü taraflarla izniniz olmadan paylaşmaz.'
         },
         kvkk: {
             title: 'KVKK Aydınlatma Metni',
@@ -84,6 +84,11 @@ document.addEventListener('DOMContentLoaded', () => {
         legalModal.addEventListener('click', (e) => {
             if (e.target === legalModal) legalModal.classList.remove('open');
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && legalModal.classList.contains('open')) {
+                legalModal.classList.remove('open');
+            }
+        });
     }
 
     // 5. Scroll Reveal (IntersectionObserver)
@@ -96,19 +101,38 @@ document.addEventListener('DOMContentLoaded', () => {
                     io.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
         reveals.forEach((el) => io.observe(el));
     } else {
         reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    // 6. Dynamic Discovery & Estimate Calculator
+    // 6. Tactile Bento Calculator (Synced with native selects)
     const projectType = document.getElementById('projectType');
     const projectArea = document.getElementById('projectArea');
     const projectScope = document.getElementById('projectScope');
     const projectDistrict = document.getElementById('projectDistrict');
     const totalEstimateVal = document.getElementById('totalEstimateVal');
+    const calcRecap = document.getElementById('calcRecap');
     const btnBookDiscovery = document.getElementById('btnBookDiscovery');
+
+    function getShortLabel(selectEl, fallback) {
+        if (!selectEl || selectEl.selectedIndex < 0) return fallback;
+        return selectEl.options[selectEl.selectedIndex].text.split('(')[0].trim();
+    }
+
+    function updateRecap() {
+        if (!calcRecap) return;
+        const chips = [
+            getShortLabel(projectType, 'Komple Daire Tadilatı'),
+            getShortLabel(projectArea, '100 – 150 m²'),
+            getShortLabel(projectScope, 'Premium Paket'),
+            getShortLabel(projectDistrict, 'Muratpaşa / Lara')
+        ];
+        calcRecap.innerHTML = chips
+            .map((label) => `<span class="recap-chip">${label}</span>`)
+            .join('');
+    }
 
     function calculateEstimate() {
         if (!projectType || !projectArea || !projectScope || !totalEstimateVal) return;
@@ -119,17 +143,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const estimatedPrice = Math.round(baseTypeVal * areaMultiplier * scopeMultiplier);
         totalEstimateVal.textContent = '₺' + estimatedPrice.toLocaleString('tr-TR');
+        updateRecap();
     }
+
+    // Wire tactile choice cards/pills to their synced <select> elements
+    document.querySelectorAll('[data-sync-select]').forEach((group) => {
+        const selectId = group.getAttribute('data-sync-select');
+        const selectEl = document.getElementById(selectId);
+        if (!selectEl) return;
+
+        group.querySelectorAll('button[data-value]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                group.querySelectorAll('button[data-value]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                selectEl.value = btn.getAttribute('data-value');
+                selectEl.dispatchEvent(new Event('change'));
+            });
+        });
+    });
 
     if (projectType) projectType.addEventListener('change', calculateEstimate);
     if (projectArea) projectArea.addEventListener('change', calculateEstimate);
     if (projectScope) projectScope.addEventListener('change', calculateEstimate);
+    if (projectDistrict) projectDistrict.addEventListener('change', updateRecap);
 
     if (btnBookDiscovery) {
         btnBookDiscovery.addEventListener('click', () => {
-            const typeText = projectType ? projectType.options[projectType.selectedIndex].text.split('(')[0].trim() : 'Daire Tadilatı';
-            const areaText = projectArea ? projectArea.options[projectArea.selectedIndex].text : '100 - 150 m²';
-            const scopeText = projectScope ? projectScope.options[projectScope.selectedIndex].text : 'Anahtar Teslim Standart';
+            const typeText = getShortLabel(projectType, 'Komple Daire Tadilatı');
+            const areaText = projectArea ? projectArea.options[projectArea.selectedIndex].text : '100 – 150 m²';
+            const scopeText = projectScope ? projectScope.options[projectScope.selectedIndex].text : 'Premium Paket';
             const districtText = projectDistrict ? projectDistrict.options[projectDistrict.selectedIndex].text : 'Muratpaşa / Lara';
             const priceText = totalEstimateVal ? totalEstimateVal.textContent : '₺550.000';
 
