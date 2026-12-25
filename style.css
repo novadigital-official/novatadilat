@@ -2,13 +2,13 @@
 
 :root {
     --bg: #FFFFFF;
-    --bg-soft: #F7F6F3;
-    --ink: #141413;
-    --text: #3F3E3B;
-    --muted: #6E6C67;
-    --border: rgba(20, 20, 19, 0.09);
-    --border-strong: rgba(20, 20, 19, 0.18);
-    --accent-gold: #9A6B38;
+    --bg-soft: #F6F4EF;
+    --ink: #101B2D;
+    --text: #3F4756;
+    --muted: #667085;
+    --border: rgba(16, 27, 45, 0.09);
+    --border-strong: rgba(16, 27, 45, 0.18);
+    --accent-gold: #A67C37;
     --radius: 14px;
     --radius-lg: 20px;
 }
@@ -956,12 +956,15 @@ a {
     }
 
     .gallery-grid-3,
-    .process-grid,
     .calc-shell,
     .faq-layout,
     .hero .container,
     .footer-grid {
         grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .hero-facts {
@@ -991,7 +994,8 @@ a {
     }
 
     .choice-grid,
-    .choice-grid-3 {
+    .choice-grid-3,
+    .process-grid {
         grid-template-columns: 1fr;
     }
 
