@@ -1,21 +1,7 @@
-// ══════════════════════════════════════════════════════════════
-// NOVA TADİLAT & RENOVASYON PROJE YÖNETİMİ (2026)
-// Interactive Tactile Bento Calculator + UI + Conversion Tracking
-// ══════════════════════════════════════════════════════════════
-
 window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Sticky header subtle elevation
-    const header = document.getElementById('siteHeader');
-    if (header) {
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 14);
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-    }
-
-    // 2. Mobile menu drawer
     const navToggle = document.getElementById('navToggle');
     const mobileDrawer = document.getElementById('mobileDrawer');
     if (navToggle && mobileDrawer) {
@@ -35,7 +21,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. FAQ Accordion
     document.querySelectorAll('.faq-item .faq-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const item = btn.closest('.faq-item');
@@ -51,21 +36,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 4. Legal Modal
     const legalTexts = {
         gizlilik: {
             title: 'Gizlilik Politikası',
-            body: 'Nova Tadilat Antalya (NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ), iletişim ve keşif talepleriniz kapsamında paylaştığınız bilgileri yalnızca ücretsiz yerinde keşif planlaması ve fiyat teklifi sunmak amacıyla kullanır; üçüncü taraflarla izniniz olmadan paylaşmaz.'
+            body: 'Nova Tadilat Antalya (NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ), keşif ve iletişim taleplerinizde paylaştığınız bilgileri yalnızca yerinde keşif planlaması ve fiyat teklifi hazırlamak için kullanır.'
         },
         kvkk: {
             title: 'KVKK Aydınlatma Metni',
-            body: '6698 sayılı Kişisel Verilerin Korunması Kanunu uyarınca, telefon veya WhatsApp üzerinden ilettiğiniz ad, telefon ve proje bilgileri yalnızca tadilat keşif ve sözleşme süreçlerinin yürütülmesi için işlenir. Bilgi ve silme talepleriniz için 0507 087 17 89 üzerinden ulaşabilirsiniz.'
+            body: '6698 sayılı Kanun kapsamında telefon veya WhatsApp üzerinden paylaştığınız ad, telefon ve proje bilgileri yalnızca keşif ve sözleşme süreçleri için işlenir. Bilgi ve silme talepleriniz için 0507 087 17 89 üzerinden ulaşabilirsiniz.'
         },
         cerez: {
             title: 'Çerez Politikası',
-            body: 'Bu web sitesi, sayfa performansını iyileştirmek ve anonim ziyaretçi istatistiklerini ölçmek amacıyla temel analiz çerezleri (Google Analytics 4) kullanır. Tarayıcı ayarlarınızdan çerez tercihlerinizi dilediğiniz zaman değiştirebilirsiniz.'
+            body: 'Bu site performans ölçümü ve anonim ziyaretçi istatistikleri için Google Analytics 4 çerezleri kullanır. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman kapatabilirsiniz.'
         }
     };
+
     const legalModal = document.getElementById('legalModal');
     const legalTitle = document.getElementById('legalModalTitle');
     const legalBody = document.getElementById('legalModalBody');
@@ -91,23 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Scroll Reveal (IntersectionObserver)
-    const reveals = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window && reveals.length) {
-        const io = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    io.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-        reveals.forEach((el) => io.observe(el));
-    } else {
-        reveals.forEach((el) => el.classList.add('is-visible'));
-    }
-
-    // 6. Tactile Bento Calculator (Synced with native selects)
     const projectType = document.getElementById('projectType');
     const projectArea = document.getElementById('projectArea');
     const projectScope = document.getElementById('projectScope');
@@ -116,42 +84,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const calcRecap = document.getElementById('calcRecap');
     const btnBookDiscovery = document.getElementById('btnBookDiscovery');
 
-    function getShortLabel(selectEl, fallback) {
+    function getLabel(selectEl, fallback) {
         if (!selectEl || selectEl.selectedIndex < 0) return fallback;
-        return selectEl.options[selectEl.selectedIndex].text.split('(')[0].trim();
+        return selectEl.options[selectEl.selectedIndex].text.trim();
     }
 
     function updateRecap() {
         if (!calcRecap) return;
         const chips = [
-            getShortLabel(projectType, 'Komple Daire Tadilatı'),
-            getShortLabel(projectArea, '100 – 150 m²'),
-            getShortLabel(projectScope, 'Premium Paket'),
-            getShortLabel(projectDistrict, 'Muratpaşa / Lara')
+            getLabel(projectType, 'Komple Daire'),
+            getLabel(projectArea, '85 - 130 m²'),
+            getLabel(projectScope, 'Üst Segment'),
+            getLabel(projectDistrict, 'Muratpaşa / Lara')
         ];
-        calcRecap.innerHTML = chips
-            .map((label) => `<span class="recap-chip">${label}</span>`)
-            .join('');
+        calcRecap.innerHTML = chips.map((c) => `<span class="recap-chip">${c}</span>`).join('');
     }
 
     function calculateEstimate() {
         if (!projectType || !projectArea || !projectScope || !totalEstimateVal) return;
-
-        const baseTypeVal = parseInt(projectType.value, 10) || 550000;
-        const areaMultiplier = parseFloat(projectArea.value) || 1.0;
-        const scopeMultiplier = parseFloat(projectScope.value) || 1.0;
-
-        const estimatedPrice = Math.round(baseTypeVal * areaMultiplier * scopeMultiplier);
-        totalEstimateVal.textContent = '₺' + estimatedPrice.toLocaleString('tr-TR');
+        const baseVal = parseInt(projectType.value, 10) || 250000;
+        const areaMult = parseFloat(projectArea.value) || 1.0;
+        const scopeMult = parseFloat(projectScope.value) || 1.0;
+        const total = Math.round(baseVal * areaMult * scopeMult);
+        totalEstimateVal.textContent = '₺' + total.toLocaleString('tr-TR');
         updateRecap();
     }
 
-    // Wire tactile choice cards/pills to their synced <select> elements
     document.querySelectorAll('[data-sync-select]').forEach((group) => {
-        const selectId = group.getAttribute('data-sync-select');
-        const selectEl = document.getElementById(selectId);
+        const selectEl = document.getElementById(group.getAttribute('data-sync-select'));
         if (!selectEl) return;
-
         group.querySelectorAll('button[data-value]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 group.querySelectorAll('button[data-value]').forEach((b) => b.classList.remove('active'));
@@ -162,51 +123,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    if (projectType) projectType.addEventListener('change', calculateEstimate);
-    if (projectArea) projectArea.addEventListener('change', calculateEstimate);
-    if (projectScope) projectScope.addEventListener('change', calculateEstimate);
-    if (projectDistrict) projectDistrict.addEventListener('change', updateRecap);
+    projectType?.addEventListener('change', calculateEstimate);
+    projectArea?.addEventListener('change', calculateEstimate);
+    projectScope?.addEventListener('change', calculateEstimate);
+    projectDistrict?.addEventListener('change', updateRecap);
 
-    if (btnBookDiscovery) {
-        btnBookDiscovery.addEventListener('click', () => {
-            const typeText = getShortLabel(projectType, 'Komple Daire Tadilatı');
-            const areaText = projectArea ? projectArea.options[projectArea.selectedIndex].text : '100 – 150 m²';
-            const scopeText = projectScope ? projectScope.options[projectScope.selectedIndex].text : 'Premium Paket';
-            const districtText = projectDistrict ? projectDistrict.options[projectDistrict.selectedIndex].text : 'Muratpaşa / Lara';
-            const priceText = totalEstimateVal ? totalEstimateVal.textContent : '₺550.000';
+    btnBookDiscovery?.addEventListener('click', () => {
+        const typeText = getLabel(projectType, 'Komple Daire');
+        const areaText = getLabel(projectArea, '85 - 130 m²');
+        const scopeText = getLabel(projectScope, 'Üst Segment');
+        const districtText = getLabel(projectDistrict, 'Muratpaşa / Lara');
+        const priceText = totalEstimateVal ? totalEstimateVal.textContent : '₺250.000';
+        const val = parseInt(priceText.replace(/\D/g, ''), 10) || 250000;
 
-            const estimatedValue = parseInt(priceText.replace(/\D/g, ''), 10) || 550000;
-            gtag('event', 'generate_lead', {
-                conversion_type: 'whatsapp_discovery',
-                lead_category: 'Tadilat Keşif',
-                project_type: typeText,
-                value: estimatedValue,
-                currency: 'TRY'
-            });
-            if (typeof fbq === 'function') {
-                fbq('track', 'Lead', { content_name: 'Tadilat Keşif', value: estimatedValue, currency: 'TRY' });
-            }
-
-            const message = `Merhaba, AntalyadaTadilat.com.tr üzerinden ulaştım.%0A%0A*ÜCRETSİZ YERİNDE KEŞİF TALEBİ:*%0A• Proje: ${encodeURIComponent(typeText)}%0A• Alan: ${encodeURIComponent(areaText)}%0A• Kapsam: ${encodeURIComponent(scopeText)}%0A• İlçe / Bölge: ${encodeURIComponent(districtText)}%0A• Tahmini Bütçe Aralığı: ${encodeURIComponent(priceText)}%0A%0AMimarınızın keşif için iletişime geçmesini rica ederim.`;
-
-            window.open(`https://wa.me/905070871789?text=${message}`, '_blank');
+        gtag('event', 'generate_lead', {
+            conversion_type: 'whatsapp_discovery',
+            lead_category: 'Tadilat Keşif',
+            value: val,
+            currency: 'TRY'
         });
-    }
 
-    // 7. Phone and WhatsApp link click tracking
+        const message = `Merhaba, Antalya tadilat için ücretsiz keşif talep ediyorum.%0AProje: ${encodeURIComponent(typeText)}%0AAlan: ${encodeURIComponent(areaText)}%0ASeviye: ${encodeURIComponent(scopeText)}%0Aİlçe: ${encodeURIComponent(districtText)}%0ATahmini bütçe: ${encodeURIComponent(priceText)}`;
+        window.open(`https://wa.me/905070871789?text=${message}`, '_blank');
+    });
+
     document.addEventListener('click', (event) => {
         const link = event.target.closest && event.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
         if (!link) return;
-
         const isPhone = link.getAttribute('href').startsWith('tel:');
         gtag('event', isPhone ? 'contact_phone_click' : 'contact_whatsapp_click', {
             lead_category: isPhone ? 'Tadilat Telefon' : 'Tadilat WhatsApp',
             page_path: window.location.pathname,
             transport_type: 'beacon'
         });
-        if (typeof fbq === 'function') {
-            fbq('track', 'Contact', { content_name: isPhone ? 'Phone Call' : 'WhatsApp' });
-        }
     });
 
     calculateEstimate();
