@@ -22,7 +22,7 @@
     <!-- CANONICAL -->
     <link rel="canonical" href="https://www.antalyadatadilat.com.tr/">
 
-    <!-- OPEN GRAPH / FACEBOOK / WHATSAPP -->
+    <!-- OPEN GRAPH -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.antalyadatadilat.com.tr/">
     <meta property="og:title" content="Antalya'da Tadilat & Villa Renovasyonu | Anahtar Teslim Proje Yönetimi">
@@ -43,12 +43,12 @@
     <meta name="geo.position" content="36.9081;30.6558">
     <meta name="ICBM" content="36.9081, 30.6558">
 
-    <!-- FONTS & ICONS (OPTIMIZED NON-BLOCKING) -->
+    <!-- FONTS & ICONS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;1,9..144,700&family=Instrument+Sans:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
-    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <link rel="icon" type="image/png" href="images/logo.png">
     <link rel="stylesheet" href="style.css">
 
@@ -125,6 +125,14 @@
                 "@type": "Answer",
                 "text": "Lara, Konyaaltı, Kepez, Döşemealtı, Muratpaşa, Kemer, Serik, Belek ve Alanya dahil tüm Antalya ilçelerinde anahtar teslim tadilat ve villa yenileme hizmeti veriyoruz."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "Sadece mutfak veya banyo gibi kısmi tadilat yapıyor musunuz?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Evet. Komple daire ve villa yenilemenin yanı sıra yalnızca mutfak, banyo veya salon yenileme projelerini de tek elden sözleşmeli olarak yapıyoruz."
+              }
             }
           ]
         }
@@ -135,48 +143,82 @@
 <body>
 
     <!-- 1. SITE HEADER -->
-    <header class="site-header">
+    <header class="site-header" id="siteHeader">
         <div class="container">
             <a href="#" class="brand-box">
-                <img src="images/logo.png" alt="Nova Tadilat Logo" class="brand-logo-img" width="44" height="44" style="width: 44px; height: 44px; border-radius: 10px; object-fit: contain; background: #fff; padding: 2px; border: 1.5px solid rgba(212,175,55,0.6); margin-right: 10px;">
-                <span class="brand-name">NOVA <span>TADİLAT</span></span>
+                <img src="images/logo.png" alt="Nova Tadilat Logo" class="brand-logo-img" width="40" height="40">
+                <div class="brand-meta">
+                    <span class="brand-name">NOVA <span>TADİLAT</span></span>
+                    <span class="brand-sub">Antalya Anahtar Teslim</span>
+                </div>
             </a>
+
+            <nav class="nav-links" aria-label="Ana menü">
+                <a href="#hizmetler">Hizmetler</a>
+                <a href="#projeler">Projeler</a>
+                <a href="#surec">Nasıl İşler?</a>
+                <a href="#sss">Sık Sorulanlar</a>
+                <a href="#iletisim">Bölgeler</a>
+            </nav>
+
             <div class="header-actions">
                 <a href="tel:05070871789" class="btn btn-outline header-phone-btn">
                     <i class="fa-solid fa-phone"></i> 0507 087 17 89
                 </a>
-                <a href="https://wa.me/905070871789?text=Merhaba,%20AntalyadaTadilat.com.tr%20üzerinden%20ulaştım.%20Ücretsiz%20keşif%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" class="btn btn-gold">
-                    <i class="fa-brands fa-whatsapp"></i> Keşif İste
+                <a href="https://wa.me/905070871789?text=Merhaba,%20AntalyadaTadilat.com.tr%20üzerinden%20ulaştım.%20Ücretsiz%20keşif%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> Ücretsiz Keşif
                 </a>
+                <button type="button" class="nav-toggle" id="navToggle" aria-label="Menüyü aç" aria-expanded="false">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
         </div>
     </header>
+
+    <!-- MOBILE DRAWER -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <nav class="mobile-drawer-links" aria-label="Mobil menü">
+            <a href="#hizmetler">Hizmetler &amp; Paketler</a>
+            <a href="#projeler">Öncesi / Sonrası Projeler</a>
+            <a href="#surec">Tadilat Sürecimiz</a>
+            <a href="#sss">Sık Sorulan Sorular</a>
+            <a href="#iletisim">Hizmet Bölgeleri &amp; İletişim</a>
+        </nav>
+        <a href="tel:05070871789" class="btn btn-dark btn-block">
+            <i class="fa-solid fa-phone"></i> 0507 087 17 89 — Hemen Ara
+        </a>
+    </div>
 
     <!-- 2. HERO SECTION -->
     <section class="hero-section">
         <div class="container hero-grid">
             <div class="hero-left">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Antalya Ev, Daire &amp; Villa Renovasyonu</span>
+                </div>
+
                 <h1 class="hero-h1">
-                    Antalya Anahtar Teslim Ev & Villa Tadilatı: <br><span>Stres Yaşamadan, Sabit Bütçeyle</span> Yenileyin
+                    Evinizi <span>Stres Yaşamadan</span>, Sabit Bütçe ve Tek Muhatapla Yenileyin.
                 </h1>
 
                 <p class="hero-desc">
-                    Usta aramakla, gecikmelerle ve sürpriz maliyetlerle uğraşmayın. <strong>Ücretsiz yerinde keşif, 3D mimari projelendirme, sabit bütçe ve sertifikalı usta koordinasyonu</strong> ile anahtarınızı zamanında teslim ediyoruz.
+                    Usta aramak, geciken işler ve sonradan çıkan sürpriz masraflarla uğraşmayın. <strong>Ücretsiz yerinde keşif, 3D tasarım, yazılı sabit fiyat</strong> ve günlük mimar takibiyle anahtarınızı söz verdiğimiz günde teslim ediyoruz.
                 </p>
 
                 <div class="proof-chips">
                     <div class="chip"><i class="fa-solid fa-ruler-combined"></i> Ücretsiz Yerinde Keşif</div>
                     <div class="chip"><i class="fa-solid fa-file-contract"></i> Sabit Fiyat Sözleşmesi</div>
-                    <div class="chip"><i class="fa-solid fa-user-gear"></i> Sertifikalı Usta Ekipleri</div>
-                    <div class="chip"><i class="fa-solid fa-clock"></i> Zamanında Teslim Garantisi</div>
+                    <div class="chip"><i class="fa-solid fa-compass-drafting"></i> 3D Tasarım &amp; Mimar Takibi</div>
+                    <div class="chip"><i class="fa-solid fa-shield-halved"></i> 2 Yıl Yazılı İşçilik Garantisi</div>
                 </div>
 
                 <div class="hero-cta-box">
-                    <a href="tel:05070871789" class="btn btn-dark">
-                        <i class="fa-solid fa-phone-volume"></i> MİMARA BAĞLAN: 0507 087 17 89
+                    <a href="https://wa.me/905070871789?text=Merhaba,%20Antalya'daki%20evim/villam%20için%20ücretsiz%20keşif%20randevusu%20oluşturmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp'tan Keşif İste
                     </a>
-                    <a href="https://wa.me/905070871789?text=Merhaba,%20Antalya'daki%20evim/villam%20için%20ücretsiz%20keşif%20randevusu%20oluşturmak%20istiyorum." target="_blank" class="btn btn-gold">
-                        <i class="fa-brands fa-whatsapp"></i> WhatsApp'tan Randevu Al
+                    <a href="tel:05070871789" class="btn btn-dark">
+                        <i class="fa-solid fa-phone"></i> 0507 087 17 89
                     </a>
                 </div>
             </div>
@@ -184,42 +226,43 @@
             <!-- DISCOVERY ESTIMATE CARD -->
             <div class="calc-card" id="kesif-formu">
                 <div class="calc-card-header">
-                    <h3>Projenizi Planlayın</h3>
-                    <p>İhtiyacınızı seçin, yaklaşık bütçenizi görün ve anında keşif isteyin.</p>
+                    <span class="calc-pill">30 Saniyede Ön Bütçe</span>
+                    <h3>Tadilat Bütçenizi Hesaplayın</h3>
+                    <p>Ev tipinizi seçin, ortalama maliyeti anında görün.</p>
                 </div>
 
                 <form id="discoveryForm">
                     <div class="form-group">
-                        <label for="projectType"><i class="fa-solid fa-building"></i> Proje Türü</label>
+                        <label for="projectType"><i class="fa-solid fa-house"></i> Ne Yenilemek İstiyorsunuz?</label>
                         <select id="projectType" class="form-control">
                             <option value="550000" selected>Komple Daire Tadilatı (Anahtar Teslim)</option>
-                            <option value="1800000">Lüks Villa Renovasyonu (İç & Dış)</option>
-                            <option value="280000">Özel Banyo & Mutfak Yenileme</option>
-                            <option value="420000">Ticari Ofis / Mağaza Dekorasyonu</option>
+                            <option value="1800000">Lüks Villa Renovasyonu (İç &amp; Dış)</option>
+                            <option value="280000">Banyo &amp; Mutfak Yenileme</option>
+                            <option value="420000">Ofis / Mağaza Dekorasyonu</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="projectArea"><i class="fa-solid fa-vector-square"></i> Alan Büyüklüğü (m²)</label>
+                        <label for="projectArea"><i class="fa-solid fa-vector-square"></i> Yaklaşık Büyüklük (m²)</label>
                         <select id="projectArea" class="form-control">
-                            <option value="0.75">50 - 85 m² (1+1 / 2+1 Küçük)</option>
-                            <option value="1.0" selected>100 - 150 m² (3+1 Standart)</option>
-                            <option value="1.5">160 - 240 m² (Geniş Daire / Dubleks)</option>
-                            <option value="2.5">250 m² ve Üzeri (Müstakil Lüks Villa)</option>
+                            <option value="0.75">50 – 85 m² (1+1 / 2+1 Daire)</option>
+                            <option value="1.0" selected>100 – 150 m² (3+1 Standart Daire)</option>
+                            <option value="1.5">160 – 240 m² (Geniş Daire / Dubleks)</option>
+                            <option value="2.5">250 m² ve Üzeri (Müstakil Villa)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="projectScope"><i class="fa-solid fa-sliders"></i> Malzeme & Uygulama Standardı</label>
+                        <label for="projectScope"><i class="fa-solid fa-sliders"></i> Malzeme Kalitesi</label>
                         <select id="projectScope" class="form-control">
-                            <option value="0.9">1. Sınıf Standart Kalite (Garantili)</option>
-                            <option value="1.0" selected>Premium Mimari Çözüm (Özel İmalat Dolap & Porselen)</option>
-                            <option value="1.4">Ultra VIP İthal Malzeme (Akıllı Ev & İtalyan Seramik)</option>
+                            <option value="0.9">1. Sınıf Standart Malzeme (Ekonomik &amp; Garantili)</option>
+                            <option value="1.0" selected>Premium Paket (Özel Dolap &amp; Porselen Seramik)</option>
+                            <option value="1.4">VIP Mimari (İthal Seramik &amp; Akıllı Ev)</option>
                         </select>
                     </div>
 
                     <div class="form-group">
-                        <label for="projectDistrict"><i class="fa-solid fa-location-dot"></i> Bulunduğunuz İlçe / Bölge</label>
+                        <label for="projectDistrict"><i class="fa-solid fa-location-dot"></i> Antalya İlçesi</label>
                         <select id="projectDistrict" class="form-control">
                             <option value="muratpasa-lara" selected>Muratpaşa / Lara / Şirinyalı</option>
                             <option value="konyaalti">Konyaaltı / Gürsu / Liman</option>
@@ -230,337 +273,453 @@
                     </div>
 
                     <div class="calc-output">
-                        <span class="calc-output-title">2026 Tahmini Proje Bütçesi:</span>
+                        <span class="calc-output-title">2026 Ortalama Tahmini Bütçe</span>
                         <div class="calc-output-val" id="totalEstimateVal">₺550.000</div>
-                        <span class="calc-output-sub"><i class="fa-solid fa-check-circle"></i> Ücretsiz Yerinde Keşif & 3D Proje ile Kesinleşir</span>
+                        <span class="calc-output-sub"><i class="fa-solid fa-circle-check"></i> Net rakam ücretsiz yerinde keşifle sabitlenir</span>
                     </div>
 
                     <button type="button" id="btnBookDiscovery" class="btn btn-gold btn-block">
-                        <i class="fa-brands fa-whatsapp"></i> Ücretsiz Keşif Randevusu Al →
+                        <i class="fa-brands fa-whatsapp"></i> Bu Planla Ücretsiz Keşif İste
                     </button>
                 </form>
             </div>
         </div>
     </section>
 
+    <!-- TRUST METRICS RIBBON -->
+    <div class="metrics-strip">
+        <div class="container metrics-grid">
+            <div class="metric-item">
+                <span class="metric-val">0 TL</span>
+                <span class="metric-label">Yerinde Keşif &amp; Rölöve Ücreti</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-val">3D Proje</span>
+                <span class="metric-label">İşe Başlamadan Bitmiş Halini Görün</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-val">Sabit Fiyat</span>
+                <span class="metric-label">Sözleşme Sonrası Ek Masraf Yok</span>
+            </div>
+            <div class="metric-item">
+                <span class="metric-val">2 Yıl</span>
+                <span class="metric-label">Yazılı Firma &amp; İşçilik Garantisi</span>
+            </div>
+        </div>
+    </div>
+
     <!-- 3. MAIN SERVICES SHOWCASE -->
-    <section class="section" style="background: #FFFFFF;">
+    <section class="section section-surface" id="hizmetler">
         <div class="container">
-            <div class="section-title">
-                <h2>Antalya Tadilat & Yenileme Çözümlerimiz</h2>
-                <p>Mimar kontrolünde, sözleşmeli, garantili ve yüksek kaliteli anahtar teslim tadilat hizmetleri.</p>
+            <div class="section-header reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Hizmet Alanlarımız</span>
+                </div>
+                <h2>Evinizin İhtiyacına Göre Net Tadilat Çözümleri</h2>
+                <p>İster sadece banyo-mutfak, ister komple daire veya villa — tüm tesisat, boya, dolap ve seramik işlerini tek elden planlıyoruz.</p>
             </div>
 
             <div class="services-grid">
-                <!-- SERVICE 1 -->
-                <div class="service-card featured">
-                    <img src="images/living-room-turnkey.jpg" alt="Komple Daire Tadilatı Antalya Muratpaşa Lara" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                <article class="service-card featured reveal">
+                    <div class="service-img-wrap">
+                        <img src="images/living-room-turnkey.jpg" alt="Komple Daire Tadilatı Antalya Muratpaşa Lara" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                    </div>
                     <div class="service-body">
-                        <span class="service-tag"><i class="fa-solid fa-house-chimney"></i> DAİRE RENOVASYONU</span>
-                        <h3 class="service-title">Komple Daire & Ev Tadilatı</h3>
-                        <p class="service-desc">Kırım, alçı, boya, asma tavan, AC4 parke, elektrik ve su tesisatının sıfırdan modern mimari standartlarda yenilenmesi.</p>
-                        
+                        <span class="service-tag"><i class="fa-solid fa-house-chimney"></i> Daire Yenileme</span>
+                        <h3 class="service-title">Komple Daire &amp; Ev Tadilatı</h3>
+                        <p class="service-desc">Kırım, elektrik-su tesisatı yenileme, alçı-boya, asma tavan, parke, kapı ve mutfak-banyo dahil baştan sona anahtar teslim ev yenileme.</p>
                         <div class="service-price-box">
                             <div>
                                 <span class="price-tag">₺480.000'den</span>
-                                <span class="price-sub">Başlayan Proje Paketleri</span>
+                                <span class="price-sub">Anahtar teslim paketler</span>
                             </div>
-                            <a href="https://wa.me/905070871789?text=Merhaba,%20Komple%20Daire%20Tadilatı%20için%20ücretsiz%20keşif%20istiyorum." target="_blank" class="btn btn-dark" style="padding: 8px 16px; font-size: 0.85rem;">
-                                Keşif İste
-                            </a>
+                            <a href="https://wa.me/905070871789?text=Merhaba,%20Komple%20Daire%20Tadilatı%20için%20ücretsiz%20keşif%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Keşif İste</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- SERVICE 2 -->
-                <div class="service-card">
-                    <img src="images/architect-plan-materials.jpg" alt="3D Mimari Proje ve Keşif Antalya" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                <article class="service-card reveal">
+                    <div class="service-img-wrap">
+                        <img src="images/architect-plan-materials.jpg" alt="3D Mimari Proje ve Villa Tadilatı Antalya" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                    </div>
                     <div class="service-body">
-                        <span class="service-tag"><i class="fa-solid fa-gem"></i> VİLLA & LÜKS KONUT</span>
-                        <h3 class="service-title">Lüks Villa Renovasyonu & 3D Tasarım</h3>
-                        <p class="service-desc">Döşemealtı, Lara ve Kemer villalarında komple iç mekan, dış cephe mantolama, taş kaplama, veranda ve havuz çevresi yenileme.</p>
-                        
+                        <span class="service-tag"><i class="fa-solid fa-gem"></i> Villa &amp; Müstakil</span>
+                        <h3 class="service-title">Villa Renovasyonu &amp; 3D Tasarım</h3>
+                        <p class="service-desc">Döşemealtı, Lara, Kemer ve Konyaaltı villalarında iç mekan yenileme, dış cephe mantolama, veranda, su yalıtımı ve havuz çevresi düzenleme.</p>
                         <div class="service-price-box">
                             <div>
                                 <span class="price-tag">₺1.650.000'den</span>
-                                <span class="price-sub">Başlayan Villa Çözümleri</span>
+                                <span class="price-sub">Özel mimari projeler</span>
                             </div>
-                            <a href="https://wa.me/905070871789?text=Merhaba,%20Villa%20Renovasyonu%20için%20özel%20keşif%20randevusu%20istiyorum." target="_blank" class="btn btn-dark" style="padding: 8px 16px; font-size: 0.85rem;">
-                                Keşif İste
-                            </a>
+                            <a href="https://wa.me/905070871789?text=Merhaba,%20Villa%20Renovasyonu%20için%20özel%20keşif%20randevusu%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Keşif İste</a>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- SERVICE 3 -->
-                <div class="service-card">
-                    <img src="images/bathroom-renovation.jpg" alt="Banyo ve Mutfak Yenileme Antalya" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                <article class="service-card reveal">
+                    <div class="service-img-wrap">
+                        <img src="images/bathroom-renovation.jpg" alt="Banyo ve Mutfak Yenileme Antalya" class="service-img" width="800" height="500" loading="lazy" decoding="async">
+                    </div>
                     <div class="service-body">
-                        <span class="service-tag"><i class="fa-solid fa-sink"></i> ISLAK HACİM & MOBİLYA</span>
-                        <h3 class="service-title">Banyo & Mutfak Özel Tasarım</h3>
-                        <p class="service-desc">Özel üretim akrilik/lake mutfak dolapları, porselen tezgah, 60x120 banyo seramikleri, gömme rezervuar ve duşakabin yenilemesi.</p>
-                        
+                        <span class="service-tag"><i class="fa-solid fa-sink"></i> Mutfak &amp; Banyo</span>
+                        <h3 class="service-title">Banyo &amp; Mutfak Yenileme</h3>
+                        <p class="service-desc">Özel ölçü lake veya akrilik mutfak dolapları, porselen tezgâh, büyük ebat banyo seramikleri, su izolasyonu, gömme rezervuar ve duşakabin.</p>
                         <div class="service-price-box">
                             <div>
                                 <span class="price-tag">₺240.000'den</span>
-                                <span class="price-sub">Başlayan Islak Hacim Paketleri</span>
+                                <span class="price-sub">Kısmi yenileme paketleri</span>
                             </div>
-                            <a href="https://wa.me/905070871789?text=Merhaba,%20Banyo%20ve%20Mutfak%20yenileme%20için%20fiyat%20ve%20keşif%20istiyorum." target="_blank" class="btn btn-dark" style="padding: 8px 16px; font-size: 0.85rem;">
-                                Keşif İste
-                            </a>
+                            <a href="https://wa.me/905070871789?text=Merhaba,%20Banyo%20ve%20Mutfak%20yenileme%20için%20fiyat%20ve%20keşif%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-dark">Keşif İste</a>
                         </div>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- 3.5 CANLI PROJE VİTRİNİ (ÖNCESİ / SONRASI & MİMARİ UYGULAMA) -->
-    <section class="section" style="background: #F1F5F9; border-top: 1px solid #E2E8F0;">
+    <!-- 4. BEFORE / AFTER & COMPLETED PROJECTS -->
+    <section class="section section-canvas" id="projeler">
         <div class="container">
-            <div class="section-title">
-                <h2>Tamamlanan Projelerimiz & Öncesi / Sonrası</h2>
-                <p>Antalya'da teslim ettiğimiz daire ve villalardan gerçek mimari dönüşüm kareleri.</p>
+            <div class="section-header reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Öncesi &amp; Sonrası</span>
+                </div>
+                <h2>Antalya'da Tamamladığımız Dönüşümler</h2>
+                <p>Gerçek yaşam alanlarından teslim edilen mutfak, banyo ve salon yenileme örnekleri.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px;">
-                <!-- BEFORE/AFTER KITCHEN (HERO SHOWCASE) -->
-                <div style="background: white; border-radius: 16px; overflow: hidden; border: 1.5px solid #CBD5E1; box-shadow: 0 4px 16px rgba(0,0,0,0.06); grid-column: 1 / -1;">
-                    <div style="position: relative;">
-                        <img src="images/kitchen-before-after.jpg" alt="Mutfak Öncesi ve Sonrası Dönüşüm Antalya Muratpaşa" style="width: 100%; height: auto; max-height: 480px; object-fit: cover; display: block;" loading="lazy">
-                        <div style="position: absolute; top: 14px; left: 14px; background: rgba(15,23,42,0.85); color: #FBBF24; padding: 6px 14px; border-radius: 8px; font-weight: 800; font-size: 0.8rem; backdrop-filter: blur(4px); border: 1px solid rgba(251,191,36,0.3);">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> ÖNCESİ & SONRASI DÖNÜŞÜM
-                        </div>
+            <div class="projects-bento">
+                <article class="project-hero-card reveal">
+                    <div class="project-hero-media">
+                        <img src="images/kitchen-before-after.jpg" alt="Mutfak Öncesi ve Sonrası Dönüşüm Antalya Muratpaşa" loading="lazy" decoding="async">
+                        <span class="project-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Öncesi &amp; Sonrası Dönüşüm</span>
                     </div>
-                    <div style="padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+                    <div class="project-hero-foot">
                         <div>
-                            <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">Komple Mutfak Yenileme — Muratpaşa / Şirinyalı</h3>
-                            <p style="font-size: 0.86rem; color: #64748B; margin: 0;">35 Günde Teslim · Özel Mat Akrilik & Meşe Dolap · Calacatta Porselen Tezgâh · Ankastre Set Montajı</p>
+                            <h3>Komple Mutfak Yenileme — Muratpaşa / Şirinyalı</h3>
+                            <p>35 Günde Teslim · Mat Akrilik &amp; Meşe Dolap · Calacatta Porselen Tezgâh · Ankastre Montajı</p>
                         </div>
-                        <a href="https://wa.me/905070871789?text=Merhaba,%20Mutfak%20öncesi/sonrası%20örneğinizi%20gördüm.%20Benim%20mutfağım%20için%20de%20keşif%20almak%20istiyorum." target="_blank" class="btn btn-gold">
+                        <a href="https://wa.me/905070871789?text=Merhaba,%20Mutfak%20öncesi/sonrası%20örneğinizi%20gördüm.%20Benim%20mutfağım%20için%20de%20keşif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
                             <i class="fa-brands fa-whatsapp"></i> Benzer Proje İste
                         </a>
                     </div>
-                </div>
+                </article>
 
-                <!-- SHOWCASE 2: BATHROOM -->
-                <div style="background: white; border-radius: 16px; overflow: hidden; border: 1.5px solid #E2E8F0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
-                    <img src="images/bathroom-renovation.jpg" alt="Lüks Banyo Tadilatı Antalya Konyaaltı" style="width: 100%; height: 260px; object-fit: cover; display: block;" loading="lazy">
-                    <div style="padding: 18px;">
-                        <span class="service-tag"><i class="fa-solid fa-bath"></i> LÜKS BANYO</span>
-                        <h4 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">Modern Banyo Renovasyonu</h4>
-                        <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 12px;">60x120 Mat Bej Porselen, Siyah Profil Duşakabin, LED Aynalı Ahşap Hilton Lavabo (Konyaaltı / Gürsu).</p>
-                        <a href="https://wa.me/905070871789?text=Merhaba,%20Banyo%20yenileme%20projesi%20için%20fiyat%20almak%20istiyorum." target="_blank" class="btn btn-dark" style="width: 100%; font-size: 0.82rem; padding: 8px;">
-                            Banyo Keşfi İste →
-                        </a>
+                <article class="project-card reveal">
+                    <div class="project-card-media">
+                        <img src="images/bathroom-renovation.jpg" alt="Modern Banyo Tadilatı Antalya Konyaaltı" loading="lazy" decoding="async">
                     </div>
-                </div>
+                    <div class="project-card-body">
+                        <span class="service-tag"><i class="fa-solid fa-bath"></i> Konyaaltı / Gürsu</span>
+                        <h4>Modern Banyo Yenileme</h4>
+                        <p>60×120 mat bej porselen seramik, siyah profil duşakabin, su yalıtımı ve LED aynalı ahşap lavabo dolabı.</p>
+                        <a href="https://wa.me/905070871789?text=Merhaba,%20Banyo%20yenileme%20projesi%20için%20fiyat%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Banyo Keşfi İste</a>
+                    </div>
+                </article>
 
-                <!-- SHOWCASE 3: LIVING ROOM -->
-                <div style="background: white; border-radius: 16px; overflow: hidden; border: 1.5px solid #E2E8F0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
-                    <img src="images/living-room-turnkey.jpg" alt="Anahtar Teslim Salon Tadilatı Antalya Lara" style="width: 100%; height: 260px; object-fit: cover; display: block;" loading="lazy">
-                    <div style="padding: 18px;">
-                        <span class="service-tag"><i class="fa-solid fa-couch"></i> SALON & YAŞAM ALANI</span>
-                        <h4 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">Anahtar Teslim Salon & Zemin</h4>
-                        <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 12px;">AC4 Açık Meşe Lamine Parke, Gizli Havuz LED Aydınlatmalı Alçı Tavan ve TV Ünitesi (Lara / Fener).</p>
-                        <a href="https://wa.me/905070871789?text=Merhaba,%20Salon%20ve%20komple%20daire%20tadilatı%20için%20görüşmek%20istiyorum." target="_blank" class="btn btn-dark" style="width: 100%; font-size: 0.82rem; padding: 8px;">
-                            Salon Keşfi İste →
-                        </a>
+                <article class="project-card reveal">
+                    <div class="project-card-media">
+                        <img src="images/living-room-turnkey.jpg" alt="Anahtar Teslim Salon Tadilatı Antalya Lara" loading="lazy" decoding="async">
                     </div>
-                </div>
+                    <div class="project-card-body">
+                        <span class="service-tag"><i class="fa-solid fa-couch"></i> Lara / Fener</span>
+                        <h4>Anahtar Teslim Salon &amp; Zemin</h4>
+                        <p>Açık meşe parke, gizli LED havuz tavan, elektrik tesisatı yenileme ve özel ölçü TV ünitesi.</p>
+                        <a href="https://wa.me/905070871789?text=Merhaba,%20Salon%20ve%20komple%20daire%20tadilatı%20için%20görüşmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Salon Keşfi İste</a>
+                    </div>
+                </article>
 
-                <!-- SHOWCASE 4: ARCHITECTURAL PLAN & MATERIALS -->
-                <div style="background: white; border-radius: 16px; overflow: hidden; border: 1.5px solid #E2E8F0; box-shadow: 0 4px 14px rgba(0,0,0,0.04);">
-                    <img src="images/architect-plan-materials.jpg" alt="3D Mimari Plan ve Malzeme Seçimi Antalya Döşemealtı" style="width: 100%; height: 260px; object-fit: cover; display: block;" loading="lazy">
-                    <div style="padding: 18px;">
-                        <span class="service-tag"><i class="fa-solid fa-compass-drafting"></i> MİMARİ KEŞİF</span>
-                        <h4 style="font-size: 1.05rem; font-weight: 800; color: #0F172A; margin-bottom: 4px;">3D Plan & Malzeme Kartelası</h4>
-                        <p style="font-size: 0.8rem; color: #64748B; margin-bottom: 12px;">Lazer metre hassas rölöve, Filli Boya kartelası, parke/seramik numune onayı ve sözleşme (Döşemealtı).</p>
-                        <a href="https://wa.me/905070871789?text=Merhaba,%203D%20mimari%20keşif%20ve%20malzeme%20seçimi%20için%20randevu%20istiyorum." target="_blank" class="btn btn-dark" style="width: 100%; font-size: 0.82rem; padding: 8px;">
-                            3D Keşif Randevusu Al →
-                        </a>
+                <article class="project-card reveal">
+                    <div class="project-card-media">
+                        <img src="images/architect-plan-materials.jpg" alt="3D Mimari Plan ve Malzeme Seçimi Antalya Döşemealtı" loading="lazy" decoding="async">
                     </div>
-                </div>
+                    <div class="project-card-body">
+                        <span class="service-tag"><i class="fa-solid fa-compass-drafting"></i> Döşemealtı</span>
+                        <h4>3D Plan &amp; Malzeme Seçimi</h4>
+                        <p>Lazer metre ile hassas ölçüm, boya-seramik-parke kartelası onayı ve kalem kalem yazılı sözleşme.</p>
+                        <a href="https://wa.me/905070871789?text=Merhaba,%203D%20mimari%20keşif%20ve%20malzeme%20seçimi%20için%20randevu%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">Keşif Randevusu Al</a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- 4. 3-STEP PROCESS -->
-    <section class="section" style="background: #F8FAFC; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;">
+    <!-- 5. PROCESS -->
+    <section class="section section-surface" id="surec">
         <div class="container">
-            <div class="section-title">
+            <div class="section-header centered reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Adım Adım Süreç</span>
+                </div>
                 <h2>Tadilat Sürecimiz Nasıl İşliyor?</h2>
-                <p>Müşterimizi asla yormayan, şeffaf sözleşmeli ve garantili proje koordinasyonu.</p>
+                <p>Evinizi yenilerken her aşamada ne yapılacağını, kaç gün süreceğini ve kaç lira tutacağını önceden bilirsiniz.</p>
             </div>
 
             <div class="process-grid">
-                <div class="process-card">
-                    <div class="process-num">1</div>
+                <div class="process-card reveal">
+                    <div class="process-num">01</div>
                     <h3>Ücretsiz Yerinde Keşif</h3>
-                    <p>Adresinize gelerek mekan ölçülerini alıyor, taleplerinizi dinliyor ve malzeme seçeneklerini değerlendiriyoruz.</p>
+                    <p>Adresinize gelip ölçümleri alıyor, beklentilerinizi dinliyor ve bütçenize uygun malzeme seçeneklerini birlikte belirliyoruz.</p>
                 </div>
-
-                <div class="process-card">
-                    <div class="process-num">2</div>
-                    <h3>3D Proje & Sabit Teklif</h3>
-                    <p>Mekanınızı 3D projelendirip net malzeme listeli ve teslim günlü sabit fiyat sözleşmesini hazırlıyoruz.</p>
+                <div class="process-card reveal">
+                    <div class="process-num">02</div>
+                    <h3>3D Tasarım &amp; Sabit Sözleşme</h3>
+                    <p>Bitmiş halini 3D olarak gösterip tüm malzeme markalarının ve teslim tarihinin yazdığı net fiyat sözleşmesini hazırlıyoruz.</p>
                 </div>
-
-                <div class="process-card">
-                    <div class="process-num">3</div>
-                    <h3>Uzman Uygulama & Teslimat</h3>
-                    <p>Sertifikalı taşeron usta ekiplerimizin işçiliğini mimarımız günlük denetler; evinizi temiz ve eksiksiz teslim eder.</p>
+                <div class="process-card reveal">
+                    <div class="process-num">03</div>
+                    <h3>Uygulama &amp; Temiz Teslim</h3>
+                    <p>Tüm elektrik, tesisat, seramik, boya ve mobilya ekiplerini tek elden yönetip evinizi zamanında, temiz ve garantili teslim ediyoruz.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. MID-PAGE "KARARSIZ MISIN?" GERİLLA DÖNÜŞÜM KUTUSU -->
-    <section class="section" style="background: #1E293B; color: white; padding: 40px 0;">
+    <!-- 6. CONSULTATION BANNER -->
+    <section class="consult-section">
         <div class="container">
-            <div style="background: rgba(255,255,255,0.06); border: 2px solid var(--accent-gold); border-radius: 16px; padding: 32px 24px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center;">
-                <h3 style="color: white; font-size: 1.4rem; font-weight: 800; margin: 0;">Evinizi veya Villanızı Nasıl Yenileyeceğinizden Emin Değil misiniz?</h3>
-                <p style="color: #CBD5E1; font-size: 0.95rem; max-width: 650px; margin: 0; line-height: 1.6;">
-                    Mekanınızın mevcut fotoğraflarını veya kat planını WhatsApp'tan gönderin; mimarımız 3D tasarım önerileri ve detaylı malzeme bütçesi ile size rehberlik etsin.
-                </p>
-                <a href="https://wa.me/905070871789?text=Merhaba,%20evimin/villamın%20fotoğraflarını%20iletiyorum.%203D%20mimari%20tasarım%20ve%20ön%20bütçe%20hakkında%20görüşmek%20istiyorum." target="_blank" class="btn btn-gold" style="font-size: 0.95rem; padding: 14px 28px;">
-                    <i class="fa-brands fa-whatsapp"></i> Fotoğraf Gönder & Mimarla Görüş
+            <div class="consult-card reveal">
+                <div class="consult-copy">
+                    <div class="eyebrow" style="margin-bottom:12px;">
+                        <span class="eyebrow-line" aria-hidden="true"></span>
+                        <span class="eyebrow-text" style="color:#F3D184;">Fotoğraf Gönderin, Ön Bütçe Çıkaralım</span>
+                    </div>
+                    <h3>Nereden Başlayacağınızdan Emin Değil misiniz?</h3>
+                    <p>Evinizin veya banyonuzun mevcut birkaç fotoğrafını WhatsApp'tan gönderin; mimarımız yenileme önerilerini ve yaklaşık bütçeyi ücretsiz paylaşsın.</p>
+                </div>
+                <a href="https://wa.me/905070871789?text=Merhaba,%20evimin/villamın%20fotoğraflarını%20iletiyorum.%20Tasarım%20önerisi%20ve%20ön%20bütçe%20hakkında%20görüşmek%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                    <i class="fa-brands fa-whatsapp"></i> Fotoğraf Gönder &amp; Görüş
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- 6. BİZ VS STANDART USTALAR (KARŞILAŞTIRMA MATRİSİ) -->
-    <section class="section" style="background: #FFFFFF; border-bottom: 1px solid #E2E8F0;">
+    <!-- 7. CALM COMPARISON -->
+    <section class="section section-surface">
         <div class="container">
-            <div class="section-title text-center">
-                <h2>Neden Nova Tadilat?</h2>
-                <p>Mimar yönetiminde anahtar teslim renovasyon ile kontrolsüz usta süreçlerinin karşılaştırması.</p>
+            <div class="section-header centered reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Farkımız</span>
+                </div>
+                <h2>Tek Elden Proje Yönetimi Neden Daha Güvenli?</h2>
+                <p>Ayrı ayrı usta koordine etmenin getirdiği zaman ve maliyet kayıplarını ortadan kaldırıyoruz.</p>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                <div style="background: #F0FDF4; border: 2px solid #16A34A; border-radius: 16px; padding: 24px;">
-                    <div style="display: flex; align-items: center; gap: 8px; color: #16A34A; font-weight: 800; font-size: 1.05rem; margin-bottom: 16px;">
-                        <i class="fa-solid fa-circle-check"></i> NOVA TADİLAT PROJE YÖNETİMİ
-                    </div>
-                    <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: #1E293B; font-weight: 600;">
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-check" style="color: #16A34A; margin-top: 3px;"></i> 3D Mimari projelendirme ve günlük mimar şantiye denetimi</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-check" style="color: #16A34A; margin-top: 3px;"></i> Yazılı sabit bütçe sözleşmesi (Süreçte asla sürpriz ek masraf yok)</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-check" style="color: #16A34A; margin-top: 3px;"></i> Kesin teslim tarihi taahhüdü (Gecikme cezalı resmi sözleşme)</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-check" style="color: #16A34A; margin-top: 3px;"></i> 1. Sınıf sertifikalı malzeme ve 2 yıl tam firma garantisi</li>
+            <div class="compare-grid">
+                <div class="compare-card standard reveal">
+                    <div class="compare-head"><i class="fa-solid fa-circle-check"></i> Nova Tadilat Standardı</div>
+                    <ul class="compare-list">
+                        <li><i class="fa-solid fa-check"></i> İşe başlamadan 3D görselleştirme ve net malzeme listesi</li>
+                        <li><i class="fa-solid fa-check"></i> Yazılı sabit fiyat sözleşmesi — iş ortasında sürpriz ek ücret çıkmaz</li>
+                        <li><i class="fa-solid fa-check"></i> Elektrik, su, seramik, boya ve mobilya tek takvimde yürür</li>
+                        <li><i class="fa-solid fa-check"></i> Teslim günü sözleşmeyle belirlenir, 2 yıl yazılı işçilik garantisi verilir</li>
                     </ul>
                 </div>
 
-                <div style="background: #FEF2F2; border: 1.5px solid #FCA5A5; border-radius: 16px; padding: 24px;">
-                    <div style="display: flex; align-items: center; gap: 8px; color: #DC2626; font-weight: 800; font-size: 1.05rem; margin-bottom: 16px;">
-                        <i class="fa-solid fa-circle-xmark"></i> STANDART BİREYSEL USTALAR
-                    </div>
-                    <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: #475569; font-weight: 500;">
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-xmark" style="color: #DC2626; margin-top: 3px;"></i> Projesiz, ustanın kafasına göre ilerleyen plansız uygulama</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-xmark" style="color: #DC2626; margin-top: 3px;"></i> Süreç ortasında "malzeme yetmedi, fiyat arttı" maliyet şantajı</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-xmark" style="color: #DC2626; margin-top: 3px;"></i> 1 aylık işi 4 aya uzatan ve işi yarım bırakan taşeron çilesi</li>
-                        <li style="display: flex; gap: 8px;"><i class="fa-solid fa-xmark" style="color: #DC2626; margin-top: 3px;"></i> Faturasız, garantisiz ve teslimat sonrası kaybolan aracılar</li>
+                <div class="compare-card traditional reveal">
+                    <div class="compare-head"><i class="fa-solid fa-circle-info"></i> Plansız Bireysel Süreçler</div>
+                    <ul class="compare-list">
+                        <li><i class="fa-solid fa-minus"></i> Her iş kolu için ayrı usta bulma ve birbirini bekleme stresi</li>
+                        <li><i class="fa-solid fa-minus"></i> Yazılı kapsam olmadığı için süreç ortasında büyüyen ek maliyetler</li>
+                        <li><i class="fa-solid fa-minus"></i> Planlanan 1 aylık tadilatın 3–4 aya sarkması</li>
+                        <li><i class="fa-solid fa-minus"></i> Teslimat sonrası ufak aksaklıklarda tek muhatap bulamama</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7. DOĞRULANMIŞ ANTALYA MÜŞTERİ YORUMLARI -->
-    <section class="section" style="background: #F8FAFC; border-bottom: 1px solid #E2E8F0;">
+    <!-- 8. REVIEWS -->
+    <section class="section section-canvas">
         <div class="container">
-            <div class="section-title text-center">
-                <h2>Müşteri Deneyimleri</h2>
-                <p>Teslim edilen tadilat projelerimiz sonrası doğrulanan gerçek müşteri değerlendirmeleri.</p>
+            <div class="section-header centered reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Müşteri Deneyimleri</span>
+                </div>
+                <h2>Antalya'da Evini Yenileyenlerin Yorumları</h2>
             </div>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
-                <div style="background: white; border: 1.5px solid #E2E8F0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                    <div style="color: #FBBF24; font-size: 0.85rem; margin-bottom: 8px;">★★★★★ <strong>5.0</strong></div>
-                    <p style="font-size: 0.88rem; color: #334155; line-height: 1.6; margin-bottom: 14px;">
-                        "Lara'daki 3+1 dairemizin komple tadilatı için çalıştık. 3D tasarımda ne gösterdilerse birebir aynısını 35 günde teslim ettiler. Mimar arkadaş her gün şantiyedeydi."
-                    </p>
-                    <div style="font-weight: 800; font-size: 0.88rem; color: #1E293B;">Kemal S.</div>
-                    <div style="font-size: 0.76rem; color: #64748B;">Muratpaşa / Şirinyalı — Daire Sahibi</div>
+            <div class="reviews-grid">
+                <div class="review-card reveal">
+                    <div>
+                        <div class="review-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+                        <p class="review-text">"Lara'daki 3+1 dairemizin komple tadilatı için çalıştık. 3D tasarımda ne gösterdilerse birebir aynısını 35 günde teslim ettiler. Mimar arkadaş her aşamayı takip etti."</p>
+                    </div>
+                    <div class="review-author">
+                        <strong>Kemal S.</strong>
+                        <span>Muratpaşa / Şirinyalı — Komple Daire Tadilatı</span>
+                    </div>
                 </div>
 
-                <div style="background: white; border: 1.5px solid #E2E8F0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                    <div style="color: #FBBF24; font-size: 0.85rem; margin-bottom: 8px;">★★★★★ <strong>5.0</strong></div>
-                    <p style="font-size: 0.88rem; color: #334155; line-height: 1.6; margin-bottom: 14px;">
-                        "Döşemealtı'ndaki müstakil villamızın renovasyonunu yaptırdık. Akrilik mutfak, yerden ısıtma ve banyolar otel standardında oldu. Bütçeden 1 TL bile sapmadılar."
-                    </p>
-                    <div style="font-weight: 800; font-size: 0.88rem; color: #1E293B;">Ebru T.</div>
-                    <div style="font-size: 0.76rem; color: #64748B;">Döşemealtı (Villalar Bölgesi) — Villa Sahibi</div>
+                <div class="review-card reveal">
+                    <div>
+                        <div class="review-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+                        <p class="review-text">"Döşemealtı'ndaki müstakil villamızın yenilemesini yaptırdık. Akrilik mutfak, yerden ısıtma ve banyolar tertemiz oldu. Başta anlaştığımız bütçeden sapmadılar."</p>
+                    </div>
+                    <div class="review-author">
+                        <strong>Ebru T.</strong>
+                        <span>Döşemealtı — Villa Renovasyonu</span>
+                    </div>
                 </div>
 
-                <div style="background: white; border: 1.5px solid #E2E8F0; border-radius: 16px; padding: 22px; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                    <div style="color: #FBBF24; font-size: 0.85rem; margin-bottom: 8px;">★★★★★ <strong>5.0</strong></div>
-                    <p style="font-size: 0.88rem; color: #334155; line-height: 1.6; margin-bottom: 14px;">
-                        "Konyaaltı'nda banyo ve mutfağımızı sıfırdan yeniledik. Seramik işçiliği ve lake dolap montajı kusursuz. Antalya'da usta stresi çekmek istemeyen herkese tavsiye ederim."
-                    </p>
-                    <div style="font-weight: 800; font-size: 0.88rem; color: #1E293B;">Hakan A.</div>
-                    <div style="font-size: 0.76rem; color: #64748B;">Konyaaltı / Gürsu — Ev Sahibi</div>
+                <div class="review-card reveal">
+                    <div>
+                        <div class="review-stars" aria-label="5 üzerinden 5 yıldız">★★★★★</div>
+                        <p class="review-text">"Konyaaltı'nda banyo ve mutfağımızı sıfırdan yeniledik. Seramik işçiliği ve dolap montajı çok düzgün. Usta peşinde koşmak istemeyen herkese öneririm."</p>
+                    </div>
+                    <div class="review-author">
+                        <strong>Hakan A.</strong>
+                        <span>Konyaaltı / Gürsu — Mutfak &amp; Banyo</span>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 8. FOOTER & NAP -->
-    <footer class="site-footer">
-        <div class="container footer-grid">
-            <div>
-                <div class="brand-box" style="margin-bottom: 14px;">
-                    <div class="logo-icon"><i class="fa-solid fa-paint-roller"></i></div>
-                    <span class="brand-name" style="color: #FFFFFF;">NOVA <span style="color: var(--accent-gold);">TADİLAT</span></span>
+    <!-- 9. INTERACTIVE FAQ ACCORDION -->
+    <section class="section section-surface" id="sss">
+        <div class="container faq-layout">
+            <div class="faq-sticky reveal">
+                <div class="eyebrow">
+                    <span class="eyebrow-line" aria-hidden="true"></span>
+                    <span class="eyebrow-text">Sık Sorulanlar</span>
                 </div>
-                <p style="color: #94A3B8; font-size: 0.9rem; line-height: 1.6; max-width: 500px;">
-                    Antalya genelinde anahtar teslim daire tadilatı, lüks villa renovasyonu ve mimari proje koordinasyonu hizmetleri platformu.
-                </p>
+                <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px;">Aklınızdaki Soruların Net Cevapları</h2>
+                <p style="font-size: 0.94rem; color: var(--text-muted); margin-bottom: 22px;">Keşif, sözleşme, süre ve garanti süreçleriyle ilgili en çok merak edilenler.</p>
+                <a href="https://wa.me/905070871789?text=Merhaba,%20tadilat%20hakkında%20bir%20sorum%20var." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                    <i class="fa-brands fa-whatsapp"></i> Başka Sorunuz mu Var?
+                </a>
             </div>
 
-            <div>
-                <h4 style="color: #FFFFFF; font-size: 1.1rem; margin-bottom: 14px;">İletişim & Proje Ofisi</h4>
-                <p style="color: #CBD5E1; font-size: 0.9rem; margin-bottom: 8px;">
-                    <i class="fa-solid fa-phone" style="color: var(--accent-gold); margin-right: 8px;"></i> 
-                    <strong>0507 087 17 89</strong>
-                </p>
-                <p style="color: #CBD5E1; font-size: 0.9rem; margin-bottom: 8px;">
-                    <i class="fa-solid fa-location-dot" style="color: var(--accent-gold); margin-right: 8px;"></i> 
-                    Kültür Mah. 3856 Sk. Kepez / Antalya
-                </p>
-                <p style="color: #94A3B8; font-size: 0.82rem; margin-top: 12px;">
-                    Hizmet Bölgeleri:
-                    <a href="/konyaaltinda-tadilat/" style="color:#D4A853;text-decoration:none;">Konyaaltı</a> •
-                    <a href="/muratpasada-tadilat/" style="color:#D4A853;text-decoration:none;">Muratpaşa</a> •
-                    <a href="/kepezde-tadilat/" style="color:#D4A853;text-decoration:none;">Kepez</a> •
-                    <a href="/larada-tadilat/" style="color:#D4A853;text-decoration:none;">Lara</a> •
-                    <a href="/alanyada-tadilat/" style="color:#D4A853;text-decoration:none;">Alanya</a> •
-                    <a href="/kemerde-tadilat/" style="color:#D4A853;text-decoration:none;">Kemer</a> •
-                    <a href="/serikte-tadilat/" style="color:#D4A853;text-decoration:none;">Serik</a>
-                </p>
+            <div class="faq-list reveal">
+                <div class="faq-item open">
+                    <button type="button" class="faq-btn" aria-expanded="true">
+                        <span>Antalya'da tadilat keşfi ve fiyatlandırma nasıl yapılır?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Antalya genelinde adresinize ücretsiz gelip ölçümleri alıyoruz. Ardından isteklerinize göre 3D tasarım ve tüm malzeme kalemlerinin yazılı olduğu sabit bütçeli teklif sözleşmesini hazırlıyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn" aria-expanded="false">
+                        <span>Anahtar teslim tadilat sürecinde sürpriz ek maliyet çıkar mı?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Hayır. İşe başlamadan önce kullanılacak tüm malzeme markaları ve işçilik kapsamı yazılı sözleşmeyle sabitlenir. Sizin ekstra bir talebiniz ve yazılı onayınız olmadan tek kuruş ek maliyet çıkarılmaz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn" aria-expanded="false">
+                        <span>Hangi ilçelerde ev ve villa tadilatı hizmeti veriyorsunuz?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Muratpaşa, Lara, Konyaaltı, Kepez, Döşemealtı, Kemer, Serik, Belek ve Alanya dahil Antalya'nın tüm merkez ve sahil ilçelerinde anahtar teslim tadilat ve villa yenileme hizmeti veriyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button type="button" class="faq-btn" aria-expanded="false">
+                        <span>Sadece mutfak veya banyo gibi kısmi tadilat yapıyor musunuz?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <p>Evet. Komple ev yenilemenin yanında sadece banyo yenileme, mutfak dolabı &amp; tezgâh yenileme veya salon parke-boya-tavan işlerini de tek elden sözleşmeli olarak yapıyoruz.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
+    </section>
 
+    <!-- 10. FOOTER -->
+    <footer class="site-footer" id="iletisim">
         <div class="container">
-            <div style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px; margin-top: 16px; font-size: 0.78rem; color: #94A3B8; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-                <p>© 2026 Nova Tadilat & Renovasyon. NOVA GLOBAL bünyesinde. NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ</p>
-                <div style="display: flex; gap: 16px;">
-                    <span>Gizlilik Politikası</span>
-                    <span>KVKK Aydınlatma Metni</span>
-                    <span>Çerez Politikası</span>
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-box">
+                        <div class="logo-icon"><i class="fa-solid fa-paint-roller"></i></div>
+                        <span class="brand-name" style="color:#FFFFFF;">NOVA <span>TADİLAT</span></span>
+                    </div>
+                    <p class="footer-desc">
+                        Antalya genelinde anahtar teslim daire tadilatı, villa yenileme, banyo-mutfak tasarımı ve tek elden proje yönetimi.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-title">İletişim &amp; Hizmet Bölgeleri</h4>
+                    <div class="footer-contact">
+                        <a href="tel:05070871789"><i class="fa-solid fa-phone"></i> <strong>0507 087 17 89</strong></a>
+                        <span><i class="fa-solid fa-location-dot"></i> Kültür Mah. 3856 Sk. Kepez / Antalya</span>
+                        <span><i class="fa-solid fa-clock"></i> Pazartesi – Cumartesi · 08:30 – 19:30</span>
+                    </div>
+                    <div class="district-links">
+                        <a href="/konyaaltinda-tadilat/">Konyaaltı</a>
+                        <a href="/muratpasada-tadilat/">Muratpaşa</a>
+                        <a href="/kepezde-tadilat/">Kepez</a>
+                        <a href="/larada-tadilat/">Lara</a>
+                        <a href="/alanyada-tadilat/">Alanya</a>
+                        <a href="/kemerde-tadilat/">Kemer</a>
+                        <a href="/serikte-tadilat/">Serik</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Nova Tadilat &amp; Renovasyon · NOVA GLOBAL BİLİŞİM TURİZM ORGANİZASYON DANIŞMANLIK VE LİMİTED ŞİRKETİ</p>
+                <div class="legal-links">
+                    <button type="button" class="legal-btn" data-legal="gizlilik">Gizlilik Politikası</button>
+                    <button type="button" class="legal-btn" data-legal="kvkk">KVKK Aydınlatma Metni</button>
+                    <button type="button" class="legal-btn" data-legal="cerez">Çerez Politikası</button>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- FLOATING LUXURY CONTACT WIDGET (DESKTOP & MOBILE) -->
+    <!-- LEGAL MODAL -->
+    <div class="legal-modal" id="legalModal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+        <div class="legal-dialog">
+            <div class="legal-dialog-head">
+                <h3 id="legalModalTitle" style="font-size:1.2rem;">Yasal Bilgilendirme</h3>
+                <button type="button" class="legal-close" id="legalClose" aria-label="Kapat"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="legalModalBody"></p>
+        </div>
+    </div>
+
+    <!-- DESKTOP FLOATING CONTACT -->
     <div class="floating-contact-widget">
-        <a href="tel:05070871789" class="floating-btn floating-phone" title="Mimarı Ara: 0507 087 17 89" aria-label="Telefonla Ara">
+        <a href="tel:05070871789" class="floating-btn floating-phone" title="Ara: 0507 087 17 89" aria-label="Telefonla Ara">
             <i class="fa-solid fa-phone"></i>
         </a>
-        <a href="https://wa.me/905070871789?text=Merhaba,%20Antalya'da%20tadilat%20için%20ücretsiz%20keşif%20randevusu%20almak%20istiyorum." target="_blank" class="floating-btn floating-whatsapp" title="WhatsApp'tan Keşif İste" aria-label="WhatsApp İletişim">
+        <a href="https://wa.me/905070871789?text=Merhaba,%20Antalya'da%20tadilat%20için%20ücretsiz%20keşif%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="floating-btn floating-whatsapp" title="WhatsApp'tan Keşif İste" aria-label="WhatsApp İletişim">
             <i class="fa-brands fa-whatsapp"></i>
-            <span class="floating-pulse"></span>
+        </a>
+    </div>
+
+    <!-- MOBILE STICKY BAR -->
+    <div class="mobile-sticky-bar">
+        <a href="tel:05070871789" class="sticky-btn btn-call-mobile">
+            <i class="fa-solid fa-phone"></i> 0507 087 17 89
+        </a>
+        <a href="https://wa.me/905070871789?text=Merhaba,%20Antalya'da%20tadilat%20için%20ücretsiz%20keşif%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="sticky-btn btn-wa-mobile">
+            <i class="fa-brands fa-whatsapp"></i> Ücretsiz Keşif
         </a>
     </div>
 
